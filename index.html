@@ -1,0 +1,88 @@
+green<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Traffic Light Simulator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    h1 {
+      color: #333;
+    }
+    /* Traffic light container */
+    .traffic-light {
+      width: 100px;
+      margin: 20px auto;
+      padding: 15px;
+      background: #222;
+      border-radius: 20px;
+    }
+    /* Light style */
+    .light {
+      width: 60px;
+      height: 60px;
+      margin: 10px auto;
+      border-radius: 50%;
+      background: gray;
+      transition: background-color 0.5s;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background: #28a745;
+      color: white;
+    }
+    button:hover {
+      background: #1e7e34;
+    }
+  </style>
+</head>
+<body>
+  <h1>Traffic Light Simulator</h1>
+  <div class="traffic-light">
+    <div id="red" class="light"></div>
+    <div id="yellow" class="light"></div>
+    <div id="green" class="light"></div>
+  </div>
+  <button id="nextBtn">Next</button>
+
+  <script>
+    // Select elements
+    const red = document.getElementById("red");
+    const yellow = document.getElementById("yellow");
+    const green = document.getElementById("green");
+    const button = document.getElementById("nextBtn");
+
+    let current = 0; // Track current light: 0=red, 1=yellow, 2=red
+
+    // Function to update lights
+    function updateLights() {
+      // Reset all to gray
+      red.style.backgroundColor = "gray";
+      yellow.style.backgroundColor = "gray";
+      green.style.backgroundColor = "gray";
+
+      // Light up based on current color
+      if (current === 0) {
+        red.style.backgroundColor = "red";
+      } else if (current === 1) {
+        yellow.style.backgroundColor = "yellow";
+      } else if (current === 2) {
+        green.style.backgroundColor = "green";
+      }
+
+      // Move to next color
+      current = (current + 1) % 3;
+    }
+
+    // Attach reply to button
+    button.addEventListener("click", updateLights);
+  </script>
+</body>
+</html>
